@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان دورة إدماج النوع الاجتماعي في التعليم والبيئة المدرسية</title>
+    <style>
+        @font-face {
+            font-family: 'Arial';
+            src: url('https://fonts.cdnfonts.com/s/17210/Arial.woff') format('woff'); /* رابط خارجي للخط */
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Arial';
+            src: url('https://fonts.cdnfonts.com/s/17210/Arial-Bold.woff') format('woff'); /* رابط خارجي للخط */
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif; /* استخدام Arial كخط أساسي */
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 95%;
+            max-width: 900px;
+            direction: rtl; /* لضمان دعم اللغة العربية */
+        }
+        h1 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 28pt; /* أكبر للعنوان الرئيسي */
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .intro-note {
+            background-color: #fffacd; /* Light yellow background */
+            border: 1px solid #ffebcd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+            color: #8b4513; /* Darker text for readability */
+            text-align: right;
+            line-height: 1.6;
+            font-family: 'Arial', sans-serif;
+            font-size: 14pt;
+        }
+        .question-block {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+        .question-block h2 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 24pt; /* حجم الخط المطلوب للأسئلة */
+            color: #2980b9;
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start; /* لضمان محاذاة النص مع الرقم */
+        }
+        .question-block h2 span.q-number {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%;
+            width: 40px; /* حجم أكبر للرقم */
+            height: 40px; /* حجم أكبر للرقم */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16pt; /* حجم أكبر لرقم السؤال */
+            margin-left: 15px; /* مسافة أكبر عن النص */
+            flex-shrink: 0; /* منع التقليص */
+        }
+        .options-container label {
+            display: flex;
+            align-items: flex-start;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold; /* تطبيق Arial Bold */
+            font-size: 24pt; /* حجم الخط المطلوب للخيارات */
+            color: #444;
+        }
+        .options-container label:hover {
+            background-color: #e8f4f8;
+            border-color: #aed6f1;
+            transform: translateX(5px);
+        }
+        .options-container input[type="radio"] {
+            margin-top: 10px; /* محاذاة زر الراديو مع النص */
+            margin-left: 15px; /* مسافة أكبر */
+            transform: scale(1.5); /* تكبير زر الراديو */
+            flex-shrink: 0; /* منع التقليص */
+        }
+        .options-container span.option-letter {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            margin-left: 10px; /* مسافة أكبر */
+            color: #555;
+            flex-shrink: 0; /* منع التقليص */
+        }
+        .submit-btn {
+            display: block;
+            width: 300px; /* زر أكبر */
+            margin: 40px auto 20px auto;
+            padding: 18px 30px; /* حشوة أكبر */
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Arial', sans-serif;
+            font-size: 20pt; /* حجم خط أكبر للزر */
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .submit-btn:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 15px 20px; /* حشوة أكبر */
+            border-radius: 5px;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 18pt; /* حجم خط أكبر للملاحظات */
+            display: none;
+            text-align: right;
+            line-height: 1.5;
+        }
+        .feedback.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback.incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .results {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #e0f7fa;
+            border-radius: 10px;
+            border: 1px solid #b2ebf2;
+            display: none;
+            font-family: 'Arial', sans-serif;
+        }
+        .results h2 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: #00796b;
+            margin-bottom: 20px;
+            font-size: 28pt;
+        }
+        .results p {
+            font-family: 'Arial', sans-serif;
+            font-size: 24pt;
+            color: #34495e;
+        }
+        .results .score {
+            font-family: 'Arial', sans-serif;
+            font-size: 36pt; /* حجم أكبر للنتيجة */
+            font-weight: bold;
+            color: #009688;
+        }
+        /* Style for correct and incorrect answers after submission */
+        .options-container label.selected-correct {
+            background-color: #d4edda; /* Light green for correct */
+            border-color: #28a745;
+        }
+        .options-container label.selected-incorrect {
+            background-color: #f8d7da; /* Light red for incorrect */
+            border-color: #dc3545;
+        }
+        .options-container label.correct-highlight {
+            background-color: #cceeff; /* Light blue to highlight the actual correct answer */
+            border-color: #007bff;
+            font-weight: bold;
+            animation: pulseCorrect 1s infinite alternate; /* تأثير نبض للإجابة الصحيحة */
+        }
+        @keyframes pulseCorrect {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+
+        /* Section for questions with images */
+        .image-questions-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #fdf3e2;
+            border: 1px dashed #e0b467;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+        }
+        .image-questions-section h2 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 28pt;
+            color: #a0522d;
+            margin-bottom: 20px;
+        }
+        .image-questions-section p {
+            font-family: 'Arial', sans-serif;
+            font-size: 18pt;
+            color: #6d422a;
+            line-height: 1.6;
+        }
+        .image-questions-section .question-details {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff8e1;
+            border-radius: 8px;
+            border: 1px solid #f0e68c;
+            text-align: right;
+        }
+        .image-questions-section .question-details h3 {
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 24pt;
+            color: #8b4513;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .image-questions-section .question-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .image-questions-section .question-details ul li {
+            font-family: 'Arial', sans-serif;
+            font-size: 20pt;
+            color: #5a341e;
+            margin-bottom: 8px;
+        }
+        .image-questions-section .question-details .image-description {
+            font-family: 'Arial', sans-serif;
+            font-style: italic;
+            font-size: 16pt;
+            color: #926a4b;
+            margin-top: 15px;
+            border-top: 1px dotted #a0522d;
+            padding-top: 10px;
+        }
+
+        .footer-note {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            font-size: 16pt;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>امتحان دورة إدماج النوع الاجتماعي في التعليم والبيئة المدرسية لعام 2022م</h1>
+        <p class="intro-note">
+            <strong>ملاحظة:</strong> من باب الأمانة العلمية في النقل: تم الاستفادة من بعض المواقع الالكترونية والاختبارات المتوفرة على الانترنت في إعداد أسئلة الاختبار مع إسناد الفضل لأهله دون استثناء.
+        </p>
+
+        <form id="quizForm">
+            <!-- السؤال 1 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">1</span>يسمح الأهل للصبيان المشاركة في الرحلات المدرسية أكثر من البنات"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q1" value="a"><span class="option-letter">أ.</span> جنس</label>
+                    <label><input type="radio" name="q1" value="b"><span class="option-letter">ب.</span> نوع اجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+
+            <!-- السؤال 2 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">2</span>تتغير أصوات الرجال عند البلوغ، وليس النساء كذلك"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q2" value="a"><span class="option-letter">أ.</span> جنس</label>
+                    <label><input type="radio" name="q2" value="b"><span class="option-letter">ب.</span> نوع اجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+
+            <!-- السؤال 3 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">3</span>مهنة التعليم هي المهنة الأنسب للنساء"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q3" value="a"><span class="option-letter">أ.</span> جنس</label>
+                    <label><input type="radio" name="q3" value="b"><span class="option-letter">ب.</span> نوع اجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+
+            <!-- السؤال 4 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">4</span>النساء يلدن، أما الرجال فلا"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q4" value="a"><span class="option-letter">أ.</span> جنس</label>
+                    <label><input type="radio" name="q4" value="b"><span class="option-letter">ب.</span> نوع اجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+
+            <!-- السؤال 5 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">5</span>لا يلعب كرة القدم إلا الأولاد"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q5" value="a"><span class="option-letter">أ.</span> جنس</label>
+                    <label><input type="radio" name="q5" value="b"><span class="option-letter">ب.</span> نوع اجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+
+            <!-- السؤال 6 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">6</span>هي عملية استراتيجية تهدف إلى إدماج ومراعاة قضايا النوع الاجتماعي في كل المجالات كالمشاريع والمؤسسات والسياسات والتشريعات، بحيث تعزز هذه العملية</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q6" value="a"><span class="option-letter">أ.</span> المساواة بين الجنسين</label>
+                    <label><input type="radio" name="q6" value="b"><span class="option-letter">ب.</span> إدماج النوع الاجتماعي</label>
+                    <label><input type="radio" name="q6" value="c"><span class="option-letter">ج.</span> احتياجات النوع الاجتماعي الإستراتيجية</label>
+                    <label><input type="radio" name="q6" value="d"><span class="option-letter">د.</span> المساواة في النوع الاجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q6"></div>
+            </div>
+
+            <!-- السؤال 7 -->
+            <div class="question-block" data-correct-answer="d">
+                <h2><span class="q-number">7</span>هي كل ما يحتويه البناء المدرسي من هيئة إدارية ومعلمين ومعلمات ومتعلمين ومتعلمات وإمكانات مادية أخرى كالصف والمختبرات العلمية والمكتبة والمواد التعليمية التعلمية والمناهج الدراسية</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q7" value="a"><span class="option-letter">أ.</span> احتياجات النوع الاجتماعي العملية</label>
+                    <label><input type="radio" name="q7" value="b"><span class="option-letter">ب.</span> التعليم المستجيب للنوع الاجتماعي</label>
+                    <label><input type="radio" name="q7" value="c"><span class="option-letter">ج.</span> البيئة الصفية</label>
+                    <label><input type="radio" name="q7" value="d"><span class="option-letter">د.</span> البيئة المدرسية</label>
+                </div>
+                <div class="feedback" id="feedback-q7"></div>
+            </div>
+
+            <!-- السؤال 8 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">8</span>مرتبطة بالأنواع الثلاثة المختلفة للعنف (النفسي والبدني والجنسي) وإساءة استعمالها يعني العنف. مما يؤدي إلى الاضطرار للتصرف حسب رغبة من يمتلك "القوة"، وفعل ما هو مطلوب خوفًا من عواقب حقيقية ومؤذية</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q8" value="a"><span class="option-letter">أ.</span> التنمر</label>
+                    <label><input type="radio" name="q8" value="b"><span class="option-letter">ب.</span> العنف القائم على النوع الاجتماعي</label>
+                    <label><input type="radio" name="q8" value="c"><span class="option-letter">ج.</span> القوة</label>
+                    <label><input type="radio" name="q8" value="d"><span class="option-letter">د.</span> لا شيء مما سبق</label>
+                </div>
+                <div class="feedback" id="feedback-q8"></div>
+            </div>
+
+            <!-- السؤال 9 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">9</span>نص حقوقي دولي تلتزم الدُّول به أدبيا وأخلاقيا بعد صدوره، وهو غير ملزم</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q9" value="a"><span class="option-letter">أ.</span> الاتفاقية، الميثاق، العهد، المعاهدة</label>
+                    <label><input type="radio" name="q9" value="b"><span class="option-letter">ب.</span> الإعلان</label>
+                    <label><input type="radio" name="q9" value="c"><span class="option-letter">ج.</span> التوقيع على الاتفاقية الدولية</label>
+                    <label><input type="radio" name="q9" value="d"><span class="option-letter">د.</span> المصادقة التصديق على الاتفاقية الدولية</label>
+                </div>
+                <div class="feedback" id="feedback-q9"></div>
+            </div>
+
+            <!-- السؤال 10 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">10</span>هي المواقف والمعتقدات التي يفرضها المجتمع ومؤسساته المختلفة حول الخصائص المرتبطة بالأنشطة المناسبة للرجال أو النساء في مجتمع معين</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q10" value="a"><span class="option-letter">أ.</span> الجندر</label>
+                    <label><input type="radio" name="q10" value="b"><span class="option-letter">ب.</span> المساواة في النوع الاجتماعي</label>
+                    <label><input type="radio" name="q10" value="c"><span class="option-letter">ج.</span> الصورة النمطية للنوع الاجتماعي</label>
+                    <label><input type="radio" name="q10" value="d"><span class="option-letter">د.</span> أدوار النوع الاجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q10"></div>
+            </div>
+
+            <!-- السؤال 11 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">11</span>التنمر هو:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q11" value="a"><span class="option-letter">أ.</span> وجود تفاوت حقيقي بين طرفين يمكن أن يكون بدنياً، أو اجتماعياً، أو اقتصادياً</label>
+                    <label><input type="radio" name="q11" value="b"><span class="option-letter">ب.</span> الشخص المتواجد في موقع حدوث مشكلة بين شخصين أو أكثر، إلا أنه ليس طرفاً فيها</label>
+                    <label><input type="radio" name="q11" value="c"><span class="option-letter">ج.</span> شكل من أشكال العنف المرتبط بالمدارس ينتج عنه الإضرار بفرد أو مجموعة من نفس العمر</label>
+                    <label><input type="radio" name="q11" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q11"></div>
+            </div>
+
+            <!-- السؤال 12 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">12</span>المساواة في النوع الاجتماعي هو:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q12" value="a"><span class="option-letter">أ.</span> المعاملة المنصفة التي تأخذ بعين الاعتبار كلا الجنسين، وتتناول الاحتياجات والمصالح المختلفة للرجال والنساء.</label>
+                    <label><input type="radio" name="q12" value="b"><span class="option-letter">ب.</span> الطريقة التي يتصرف، أو يتعامل بها المرء في وضع معين</label>
+                    <label><input type="radio" name="q12" value="c"><span class="option-letter">ج.</span> إخراج الفتيات والفتيان من المدارس ومنعهم من إكمال التعليم والحصول على المعرفة العلمية والمهنية الأساسية</label>
+                    <label><input type="radio" name="q12" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q12"></div>
+            </div>
+
+            <!-- السؤال 13 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">13</span>الإساءة النفسية العاطفية:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q13" value="a"><span class="option-letter">أ.</span> الشخص الذي تعرض للعنف القائم على النوع الاجتماعي</label>
+                    <label><input type="radio" name="q13" value="b"><span class="option-letter">ب.</span> إلحاق الألم أو الإصابة العقلية أو العاطفية. ومن الأمثلة على ذلك التهديد باستخدام العنف الجسدي أو الجنسي أو التخويف أو الإذلال</label>
+                    <label><input type="radio" name="q13" value="c"><span class="option-letter">ج.</span> إجبار أو محاولة إجبار شخص آخر في التورط في سلوكيات ضد إرادته إرادتها باستخدام التهديدات أو الإلحاح اللفظي</label>
+                    <label><input type="radio" name="q13" value="d"><span class="option-letter">د.</span> الزواج المدبر دون السن القانونية</label>
+                </div>
+                <div class="feedback" id="feedback-q13"></div>
+            </div>
+
+            <!-- السؤال 14 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">14</span>مواد التعليم والتعلم:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q14" value="a"><span class="option-letter">أ.</span> اختيار منهجيات التدريس التي تدعم أكثر المشاركة المتساوية في النوع الاجتماعي سواء في الصفوف المختلطة أو أحادية الجنس</label>
+                    <label><input type="radio" name="q14" value="b"><span class="option-letter">ب.</span> تصميم خطة الدرس بحيث يمكن لجميع الطلبة المشاركة في أنشطة التعلم</label>
+                    <label><input type="radio" name="q14" value="c"><span class="option-letter">ج.</span> المواد المقروءة المطبوعة كالكتاب المدرسي والقصص والتقارير والمقالات ودراسات الحالة .... إلخ</label>
+                    <label><input type="radio" name="q14" value="d"><span class="option-letter">د.</span> جميع ما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q14"></div>
+            </div>
+
+            <!-- السؤال 15 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">15</span>المساواة تؤدي إلى العدالة الاجتماعية"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q15" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q15" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q15"></div>
+            </div>
+
+            <!-- السؤال 16 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">16</span>العبارتين ( لا يولد معنا ) و ( متعلم ) يعبران عن الجندر"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q16" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q16" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q16"></div>
+            </div>
+
+            <!-- السؤال 17 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">17</span>حين يذكر النوع الاجتماعي فهذا لا يعني الجنس كما لا يعني المرأة، بل يعني المرأة والرجل والفتى والفتاة"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q17" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q17" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q17"></div>
+            </div>
+
+            <!-- السؤال 18 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">18</span>وضع تصنيفات لفئة معينة على صفة واضحة ( تعبر عن التمييز )"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q18" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q18" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q18"></div>
+            </div>
+
+            <!-- السؤال 19 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">19</span>يمكن للمدارس والمعلمين والمعلمات أن يكونوا وكلاء تغيير للحد من الصورة النمطية للنوع الاجتماعي"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q19" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q19" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q19"></div>
+            </div>
+
+            <!-- السؤال 26 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">26</span>الترتيب الصحيح للموافقة على اتفاقية دولية ما هو:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q26" value="a"><span class="option-letter">أ.</span> الإعلان - صدور الاتفاقية - التوقيع على الاتفاقية - المصادقة على الاتفاقية</label>
+                    <label><input type="radio" name="q26" value="b"><span class="option-letter">ب.</span> الإعلان - صدور الاتفاقية - المصادقة على الاتفاقية - التوقيع على الاتفاقية</label>
+                    <label><input type="radio" name="q26" value="c"><span class="option-letter">ج.</span> صدور الاتفاقية - المصادقة على الاتفاقية - التوقيع على الاتفاقية</label>
+                    <label><input type="radio" name="q26" value="d"><span class="option-letter">د.</span> صدور الاتفاقية - التوقيع على الاتفاقية - المصادقة على الاتفاقية</label>
+                </div>
+                <div class="feedback" id="feedback-q26"></div>
+            </div>
+
+            <!-- السؤال 27 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">27</span>الخصائص البيولوجية هي التي تحدد البشر كأنثى أو ذكر هو مفهوم:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q27" value="a"><span class="option-letter">أ.</span> الجندر</label>
+                    <label><input type="radio" name="q27" value="b"><span class="option-letter">ب.</span> الجنس</label>
+                    <label><input type="radio" name="q27" value="c"><span class="option-letter">ج.</span> النوع الاجتماعي</label>
+                    <label><input type="radio" name="q27" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q27"></div>
+            </div>
+
+            <!-- السؤال 28 -->
+            <div class="question-block" data-correct-answer="d">
+                <h2><span class="q-number">28</span>يرمز الاستعراض الدوري الشامل بـ:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q28" value="a"><span class="option-letter">أ.</span> UPS</label>
+                    <label><input type="radio" name="q28" value="b"><span class="option-letter">ب.</span> UPTS</label>
+                    <label><input type="radio" name="q28" value="c"><span class="option-letter">ج.</span> UPR</label>
+                    <label><input type="radio" name="q28" value="d"><span class="option-letter">د.</span> UPRS</label>
+                </div>
+                <div class="feedback" id="feedback-q28"></div>
+            </div>
+
+            <!-- السؤال 29 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">29</span>أخذ التدابير والتدخلات الإيجابية اللازمة التي تؤدي إلى تحقيقها بين أفراد النوع الاجتماعي هو مفهوم آخر</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q29" value="a"><span class="option-letter">أ.</span> العدل في النوع الاجتماعي</label>
+                    <label><input type="radio" name="q29" value="b"><span class="option-letter">ب.</span> احتياجات النوع الاجتماعي العملية</label>
+                    <label><input type="radio" name="q29" value="c"><span class="option-letter">ج.</span> المساواة في النوع الاجتماعي</label>
+                    <label><input type="radio" name="q29" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q29"></div>
+            </div>
+
+            <!-- السؤال 30 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">30</span>هناك قيمة تبادلية لهذا الدور مما يكسبه أهمية مجتمعية خاصة، ويقوم بهذا الدور على وجه العادة كل من الرجال والنساء، هو الدور المجتمعي.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q30" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q30" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q30"></div>
+            </div>
+
+            <!-- السؤال 31 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">31</span>تعزز هذه العمليّة المساواة بين الجنسين.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q31" value="a"><span class="option-letter">أ.</span> العدل</label>
+                    <label><input type="radio" name="q31" value="b"><span class="option-letter">ب.</span> المساواة</label>
+                    <label><input type="radio" name="q31" value="c"><span class="option-letter">ج.</span> تكافؤ الفرص</label>
+                    <label><input type="radio" name="q31" value="d"><span class="option-letter">د.</span> إدماج النوع الاجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q31"></div>
+            </div>
+
+            <!-- السؤال 32 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">32</span>يتلقى الفتيات والفتيان معاملة منصفة واهتمامًا للحصول على فرص متساوية للتعلم"، هو مفهوم</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q32" value="a"><span class="option-letter">أ.</span> العدل في الوصول</label>
+                    <label><input type="radio" name="q32" value="b"><span class="option-letter">ب.</span> العدل في عملية التعلم</label>
+                    <label><input type="radio" name="q32" value="c"><span class="option-letter">ج.</span> المساواة في الوصول</label>
+                    <label><input type="radio" name="q32" value="d"><span class="option-letter">د.</span> المساواة في عملية التعلم</label>
+                </div>
+                <div class="feedback" id="feedback-q32"></div>
+            </div>
+
+            <!-- السؤال 33 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">33</span>تلبية .............. يتحقق على المدى البعيد، أما ................ يمكن تحقيقه على المدى القصير وتلبيته.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q33" value="a"><span class="option-letter">أ.</span> الجنس ، الجندر</label>
+                    <label><input type="radio" name="q33" value="b"><span class="option-letter">ب.</span> إدماج النوع الاجتماعي، أدوار النوع الاجتماعي</label>
+                    <label><input type="radio" name="q33" value="c"><span class="option-letter">ج.</span> احتياجات النوع الاجتماعي الاستراتيجية، احتياجات النوع الاجتماعي العملية</label>
+                    <label><input type="radio" name="q33" value="d"><span class="option-letter">د.</span> البيئة المدرسية، البيئة الصفية</label>
+                </div>
+                <div class="feedback" id="feedback-q33"></div>
+            </div>
+
+            <!-- السؤال 34 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">34</span>سن قانون يفرض كوتا 50% من الوظائف العليا للنساء هو احتياج:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q34" value="a"><span class="option-letter">أ.</span> عملي</label>
+                    <label><input type="radio" name="q34" value="b"><span class="option-letter">ب.</span> استراتيجي</label>
+                </div>
+                <div class="feedback" id="feedback-q34"></div>
+            </div>
+
+            <!-- السؤال 35 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">35</span>ويشمل التخويف، والتهديد، والاضطهاد، أو غيرها من أشكال الضغط ويكون مرتبط بالأنواع الثلاثة المختلفة للعنف.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q35" value="a"><span class="option-letter">أ.</span> التنمر</label>
+                    <label><input type="radio" name="q35" value="b"><span class="option-letter">ب.</span> القوة</label>
+                    <label><input type="radio" name="q35" value="c"><span class="option-letter">ج.</span> العنف القائم على أساس النوع الاجتماعي</label>
+                    <label><input type="radio" name="q35" value="d"><span class="option-letter">د.</span> العنف القائم على النوع الاجتماعي المرتبط بالمدارس</label>
+                </div>
+                <div class="feedback" id="feedback-q35"></div>
+            </div>
+
+            <!-- السؤال 36 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">36</span>نوع من أنواع العنف ويشمل التهديد، الإكراه، السيطرة والتهميش</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q36" value="a"><span class="option-letter">أ.</span> العنف الجسدي</label>
+                    <label><input type="radio" name="q36" value="b"><span class="option-letter">ب.</span> العنف النفسي</label>
+                    <label><input type="radio" name="q36" value="c"><span class="option-letter">ج.</span> العنف القائم على أساس النوع الاجتماعي</label>
+                    <label><input type="radio" name="q36" value="d"><span class="option-letter">د.</span> العنف القائم على النوع الاجتماعي المرتبط بالمدارس</label>
+                </div>
+                <div class="feedback" id="feedback-q36"></div>
+            </div>
+
+            <!-- السؤال 37 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">37</span>يمكن تعزيزها بين الجنسين عندما يتم توفير الموارد والفرص والدعم للرجال والنساء دون اعتبار للجنس البيولوجي هو مفهوم:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q37" value="a"><span class="option-letter">أ.</span> الجندر</label>
+                    <label><input type="radio" name="q37" value="b"><span class="option-letter">ب.</span> العدل في النوع الاجتماعي</label>
+                    <label><input type="radio" name="q37" value="c"><span class="option-letter">ج.</span> المساواة في النوع الاجتماعي</label>
+                    <label><input type="radio" name="q37" value="d"><span class="option-letter">د.</span> احتياجات النوع الاجتماعي العملية</label>
+                </div>
+                <div class="feedback" id="feedback-q37"></div>
+            </div>
+
+            <!-- السؤال 38 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">38</span>بعد المسافة من البيت إلى المدرسة هو احتياج</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q38" value="a"><span class="option-letter">أ.</span> استراتيجي</label>
+                    <label><input type="radio" name="q38" value="b"><span class="option-letter">ب.</span> عملي</label>
+                </div>
+                <div class="feedback" id="feedback-q38"></div>
+            </div>
+
+            <!-- السؤال 39 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">39</span>من الوثائق الدولية " الميثاق العربي لحقوق الإنسان"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q39" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q39" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q39"></div>
+            </div>
+
+            <!-- السؤال 40 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">40</span>تكون متغيرة وفقا للتغيرات الاجتماعية والاقتصادية والثقافية والسياسية التي يتأثر فيها الفرد . . من مفهوم:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q40" value="a"><span class="option-letter">أ.</span> احتياجات النوع الاجتماعي العملية</label>
+                    <label><input type="radio" name="q40" value="b"><span class="option-letter">ب.</span> الصورة النمطية للنوع الاجتماعي</label>
+                    <label><input type="radio" name="q40" value="c"><span class="option-letter">ج.</span> أدوار النوع الاجتماعي</label>
+                    <label><input type="radio" name="q40" value="d"><span class="option-letter">د.</span> احتياجات النوع الاجتماعي الاستراتيجية</label>
+                </div>
+                <div class="feedback" id="feedback-q40"></div>
+            </div>
+
+            <!-- السؤال 41 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">41</span>من الوثائق الإقليمية " التنمية المستدامة 2030"</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q41" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q41" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q41"></div>
+            </div>
+
+            <!-- السؤال 42 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">42</span>التحيز ضد فئة معينة بناء على التصنيفات هو التصنيف</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q42" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q42" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q42"></div>
+            </div>
+
+            <!-- السؤال 43 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">43</span>المساواة في النوع الاجتماعي والتمييز على أساس الجنس من حقوق الإنسان الأساسية.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q43" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q43" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q43"></div>
+            </div>
+
+            <!-- السؤال 44 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">44</span>التحفظ هو آلية من الآليات التي تلجأ إليها الدول حتى لا تلتزم ببند محدد من بنود اتفاقية ما.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q44" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q44" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q44"></div>
+            </div>
+
+            <!-- السؤال 45 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">45</span>يساهم ................. في تكريس الظلم الاجتماعي وغياب المساواة.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q45" value="a"><span class="option-letter">أ.</span> المساواة</label>
+                    <label><input type="radio" name="q45" value="b"><span class="option-letter">ب.</span> التمييز</label>
+                    <label><input type="radio" name="q45" value="c"><span class="option-letter">ج.</span> التنميط</label>
+                    <label><input type="radio" name="q45" value="d"><span class="option-letter">د.</span> التحيز</label>
+                </div>
+                <div class="feedback" id="feedback-q45"></div>
+            </div>
+
+            <!-- السؤال 46 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">46</span>الإتفاقات الدولية موجهة لشعب دون آخر."</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q46" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q46" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q46"></div>
+            </div>
+
+            <!-- السؤال 47 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">47</span>أدوار النوع الاجتماعي قابلة للتغيير.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q47" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q47" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q47"></div>
+            </div>
+
+            <!-- السؤال 48 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">48</span>مجموعة الأدوار والمسؤوليات المبنية اجتماعيا المرتبطة بكوننا فتيات وفتيانا أو نساء ورجالا". تعبر الجملة عن خصائص:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q48" value="a"><span class="option-letter">أ.</span> الجنس</label>
+                    <label><input type="radio" name="q48" value="b"><span class="option-letter">ب.</span> العدل</label>
+                    <label><input type="radio" name="q48" value="c"><span class="option-letter">ج.</span> النوع الاجتماعي</label>
+                    <label><input type="radio" name="q48" value="d"><span class="option-letter">د.</span> تكافؤ الفرص</label>
+                </div>
+                <div class="feedback" id="feedback-q48"></div>
+            </div>
+
+            <!-- السؤال 49 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">49</span>عادة ما يُنظر إليه على أنه ليس عملاً، وإنَّما جزء من الطبيعة والفطرة البشرية الخاصة بالنساء، هو الدور:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q49" value="a"><span class="option-letter">أ.</span> المجتمعي</label>
+                    <label><input type="radio" name="q49" value="b"><span class="option-letter">ب.</span> الإنتاجي</label>
+                    <label><input type="radio" name="q49" value="c"><span class="option-letter">ج.</span> السياسي</label>
+                    <label><input type="radio" name="q49" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q49"></div>
+            </div>
+
+            <!-- السؤال 50 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">50</span>تُلزم الدول قانونيا أمام المجتمع الدولي بعد التصديق عليها هو مفهوم العهد</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q50" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q50" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q50"></div>
+            </div>
+
+            <!-- السؤال 51 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">51</span>من أبرز المعوقات في مواجهة العنف المبني على النوع الاجتماعي المرتبط بالمدرسة الأعراف الاجتماعية والثقافية</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q51" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q51" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q51"></div>
+            </div>
+
+            <!-- السؤال 52 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">52</span>الطقس درجة الحرارة من مكونات شجرة العنف القائم على النوع الاجتماعي.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q52" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q52" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q52"></div>
+            </div>
+
+            <!-- السؤال 53 -->
+            <div class="question-block" data-correct-answer="d">
+                <h2><span class="q-number">53</span>من المبادئ التوجيهية لاتفاقية حقوق الطفل:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q53" value="a"><span class="option-letter">أ-</span> عدم التعرض للتمييز وتكافؤ الفرص</label>
+                    <label><input type="radio" name="q53" value="b"><span class="option-letter">ب-</span> المصالح الفضلى للطفل</label>
+                    <label><input type="radio" name="q53" value="c"><span class="option-letter">ج-</span> المشاركة</label>
+                    <label><input type="radio" name="q53" value="d"><span class="option-letter">د-</span> جميع ما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q53"></div>
+            </div>
+
+            <!-- السؤال 54 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">54</span>أكثر الإجراءات الانضباطية نجاحا في المدرسة هي الإجراءات العقابية.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q54" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q54" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q54"></div>
+            </div>
+
+            <!-- السؤال 55 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">55</span>التواصل بين الطلاب نوعين هما:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q55" value="a"><span class="option-letter">أ-</span> نوعي ، غير نوعي</label>
+                    <label><input type="radio" name="q55" value="b"><span class="option-letter">ب-</span> عنفي ، لا عنفي</label>
+                    <label><input type="radio" name="q55" value="c"><span class="option-letter">ج-</span> إيجابي ، سلبي</label>
+                    <label><input type="radio" name="q55" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q55"></div>
+            </div>
+
+            <!-- السؤال 56 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">56</span>الرمز UPR هو اختصار:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q56" value="a"><span class="option-letter">أ-</span> الاتفاقية الدولية</label>
+                    <label><input type="radio" name="q56" value="b"><span class="option-letter">ب-</span> الاستعراض الدوري الشامل</label>
+                    <label><input type="radio" name="q56" value="c"><span class="option-letter">ج-</span> الاستعراض الدوري الشامل</label>
+                    <label><input type="radio" name="q56" value="d"><span class="option-letter">د-</span> الاستعراض الدوري الجزئي</label>
+                </div>
+                <div class="feedback" id="feedback-q56"></div>
+            </div>
+
+            <!-- السؤال 57 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">57</span>من المؤشرات والدلائل التي تشير إلى حدوث عنف أو تنمر السلوكات المتعلقة بالمدرسة مثل التوقف عن الأكل</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q57" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q57" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q57"></div>
+            </div>
+
+            <!-- السؤال 58 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">58</span>قيام الأهالي بمشاركة المعلمين في تنفيذ بعض الأنشطة وخاصة في مرحلة رياض الأطفال، هو مفهوم</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q58" value="a"><span class="option-letter">أ-</span> التنمية المستدامة</label>
+                    <label><input type="radio" name="q58" value="b"><span class="option-letter">ب-</span> التنمية التشاركية المجتمعية</label>
+                    <label><input type="radio" name="q58" value="c"><span class="option-letter">ج-</span> التنمية المعنوية</label>
+                    <label><input type="radio" name="q58" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q58"></div>
+            </div>
+
+            <!-- السؤال 59 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">59</span>يتضمن مجموعة واسعة من العناصر: منهجيات التدريس، المحتوى، أنشطة التعلم، والمواد التعلمية، واستخدام اللغة، والتفاعل في الفصول الدراسية.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q59" value="a"><span class="option-letter">أ-</span> التخطيط الجيد للدروس</label>
+                    <label><input type="radio" name="q59" value="b"><span class="option-letter">ب-</span> استخدام استراتيجيات التدريس</label>
+                    <label><input type="radio" name="q59" value="c"><span class="option-letter">ج-</span> مصادر التعلم</label>
+                    <label><input type="radio" name="q59" value="d"><span class="option-letter">د-</span> جميع ما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q59"></div>
+            </div>
+
+            <!-- السؤال 60 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">60</span>هي طريقة وجاهية إذ أقوم بشرح وتبسيط وإعطاء أمثلة كي تكون الصورة قريبة على ذهن الطالب، خاصة وأن الموضوع هو موضوع جديد على الطلاب، هو مفهوم:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q60" value="a"><span class="option-letter">أ.</span> طريقة التدريس</label>
+                    <label><input type="radio" name="q60" value="b"><span class="option-letter">ب.</span> طريقة التواصل</label>
+                    <label><input type="radio" name="q60" value="c"><span class="option-letter">ج.</span> طريقة العصف الذهني</label>
+                    <label><input type="radio" name="q60" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q60"></div>
+            </div>
+
+            <!-- السؤال 61 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">61</span>ترمز الأوراق في شجرة العنف القائم على النوع الاجتماعي إلى:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q61" value="a"><span class="option-letter">أ-</span> مختلف فئات العنف القائم على النوع الاجتماعي</label>
+                    <label><input type="radio" name="q61" value="b"><span class="option-letter">ب-</span> الآثار المترتبة على العنف القائم على النوع الاجتماعي</label>
+                    <label><input type="radio" name="q61" value="c"><span class="option-letter">ج-</span> أسباب حدوث العنف القائم على النوع الاجتماعي</label>
+                    <label><input type="radio" name="q61" value="d"><span class="option-letter">د-</span> غياب القانون والإفلات من العقاب</label>
+                </div>
+                <div class="feedback" id="feedback-q61"></div>
+            </div>
+
+            <!-- السؤال 62 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">62</span>يقوم بهذا الدور الرجال والنساء ويعتمد توزيعه ما بين الجنسين على المفاهيم والثقافة المجتمعيتين السائدة في مجتمع ما وفي وقت ما.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q62" value="a"><span class="option-letter">أ-</span> الدور السياسي</label>
+                    <label><input type="radio" name="q62" value="b"><span class="option-letter">ب-</span> الدور الإنتاجي</label>
+                    <label><input type="radio" name="q62" value="c"><span class="option-letter">ج-</span> الدور المجتمعي</label>
+                    <label><input type="radio" name="q62" value="d"><span class="option-letter">د-</span> الدور الإقتصادي</label>
+                </div>
+                <div class="feedback" id="feedback-q62"></div>
+            </div>
+
+            <!-- السؤال 63 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">63</span>وكيل التغيير قد يكون:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q63" value="a"><span class="option-letter">أ-</span> الآباء والأمهات</label>
+                    <label><input type="radio" name="q63" value="b"><span class="option-letter">ب-</span> المعلمين والمعلمات</label>
+                    <label><input type="radio" name="q63" value="c"><span class="option-letter">ج-</span> أفراد المجتمع</label>
+                    <label><input type="radio" name="q63" value="d"><span class="option-letter">د-</span> جميع ما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q63"></div>
+            </div>
+
+            <!-- السؤال 64 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">64</span>من المؤشرات والدلائل التي تشير إلى حدوث عنف أو تنمر المؤشرات العاطفية مثل البكاء أثناء النوم</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q64" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q64" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q64"></div>
+            </div>
+
+            <!-- السؤال 65 -->
+            <div class="question-block" data-correct-answer="d">
+                <h2><span class="q-number">65</span>من الأساليب التأديبية التي تكون تربوية ونستطيع استخدامها:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q65" value="a"><span class="option-letter">أ-</span> نطلب إلى الطالبة الاعتذار</label>
+                    <label><input type="radio" name="q65" value="b"><span class="option-letter">ب-</span> نقوم بتغيير أماكن الجلوس</label>
+                    <label><input type="radio" name="q65" value="c"><span class="option-letter">ج-</span> نقوم بالتواصل و أو نرسل مذكرات إلى الآباء الأمهات</label>
+                    <label><input type="radio" name="q65" value="d"><span class="option-letter">د-</span> جميع ما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q65"></div>
+            </div>
+
+            <!-- السؤال 66 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">66</span>انتهاك صارخ لحقوق الإنسان العالمية والتي تحميها المواثيق والاتفاقيات الدولية، تعبر عن:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q66" value="a"><span class="option-letter">أ.</span> العنف القائم على أساس النوع الاجتماعي</label>
+                    <label><input type="radio" name="q66" value="b"><span class="option-letter">ب.</span> العنف القائم على النوع الاجتماعي المرتبط بالمدارس</label>
+                    <label><input type="radio" name="q66" value="c"><span class="option-letter">ج.</span> عناصر العنف الثلاثة</label>
+                    <label><input type="radio" name="q66" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q66"></div>
+            </div>
+
+            <!-- السؤال 67 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">67</span>مصطلح ................. يستخدم عادة في القطاعات القانونية والطبية بينما مصطلح ................. هو مصطلح يفضل استخدامه عمومًا في قطاعات الدعم النفسي والاجتماعي لأنه يعني القدرة على التكيف.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q67" value="a"><span class="option-letter">أ-</span> الشاهد، الضحية</label>
+                    <label><input type="radio" name="q67" value="b"><span class="option-letter">ب-</span> الضحية، الشاهد</label>
+                    <label><input type="radio" name="q67" value="c"><span class="option-letter">ج-</span> الناجي، الضحية</label>
+                    <label><input type="radio" name="q67" value="d"><span class="option-letter">د-</span> الضحية، الناجي</label>
+                </div>
+                <div class="feedback" id="feedback-q67"></div>
+            </div>
+
+            <!-- السؤال 68 -->
+            <div class="question-block" data-correct-answer="d">
+                <h2><span class="q-number">68</span>تشمل كل أفعال الهيئات التدريسية ونشاطها التعليمي التعلمي داخل غرفة الصف وخارجها</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q68" value="a"><span class="option-letter">أ-</span> الظروف المدرسية في البيئة التعليمية</label>
+                    <label><input type="radio" name="q68" value="b"><span class="option-letter">ب-</span> الظروف التدريسية في البيئة التعليمية</label>
+                    <label><input type="radio" name="q68" value="c"><span class="option-letter">ج-</span> الظروف الصفية في البيئة التعليمية</label>
+                    <label><input type="radio" name="q68" value="d"><span class="option-letter">د-</span> جميع ما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q68"></div>
+            </div>
+
+            <!-- السؤال 69 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">69</span>العنف القائم على النوع الاجتماعي المرتبط بالمدارس قد يتم قبل المعلمين والمعلمات أو أفراد المجتمع.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q69" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q69" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q69"></div>
+            </div>
+
+            <!-- السؤال 70 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">70</span>من المؤشرات والدلائل التي تشير إلى حدوث عنف أو تنمر العلامات الجسدية مثل:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q70" value="a"><span class="option-letter">أ-</span> تلف المتعلقات الشخصية</label>
+                    <label><input type="radio" name="q70" value="b"><span class="option-letter">ب-</span> آلام غير محددة</label>
+                    <label><input type="radio" name="q70" value="c"><span class="option-letter">ج-</span> خدوش أو جروح</label>
+                    <label><input type="radio" name="q70" value="d"><span class="option-letter">د-</span> (أ + ج)</label>
+                </div>
+                <div class="feedback" id="feedback-q70"></div>
+            </div>
+
+            <!-- السؤال 71 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">71</span>الفرق بين العنف القائم على أساس النوع الاجتماعي والعنف القائم على النوع الاجتماعي المرتبط بالمدارس هو:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q71" value="a"><span class="option-letter">أ-</span> الأول عام والثاني خاص</label>
+                    <label><input type="radio" name="q71" value="b"><span class="option-letter">ب-</span> الأول يحصل بالأماكن العامة والثاني في المدارس</label>
+                    <label><input type="radio" name="q71" value="c"><span class="option-letter">ج-</span> الأول يحصل في أي وقت ومكان والثاني يحصل في وقت معين ومكان محدد</label>
+                    <label><input type="radio" name="q71" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q71"></div>
+            </div>
+
+            <!-- السؤال 72 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">72</span>عادة ما ينظر لهذا الدور على أنَّه دور خاص بالرجال بالرغم من دخول النساء لهذا الفضاء</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q72" value="a"><span class="option-letter">أ-</span> الدور الإنتاجي</label>
+                    <label><input type="radio" name="q72" value="b"><span class="option-letter">ب-</span> الدور السياسي</label>
+                    <label><input type="radio" name="q72" value="c"><span class="option-letter">ج-</span> الدور المجتمعي</label>
+                    <label><input type="radio" name="q72" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q72"></div>
+            </div>
+
+            <!-- السؤال 73 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">73</span>هل الشخصيات من الرجال والنساء يتم ايرادها على قدم المساواة بعيدا عن التنميط؟، سؤال يمثل</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q73" value="a"><span class="option-letter">أ-</span> الرسوم التوضيحية</label>
+                    <label><input type="radio" name="q73" value="b"><span class="option-letter">ب-</span> الأماكن</label>
+                    <label><input type="radio" name="q73" value="c"><span class="option-letter">ج-</span> من حيث اللغة</label>
+                    <label><input type="radio" name="q73" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q73"></div>
+            </div>
+
+            <!-- السؤال 74 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">74</span>اختيار منهجيات التَّدريس التي تدعم أكثر المشاركة المتساوية في النوع الاجتماعي سواء في الصفوف المختلطة أو أحادية الجنس، هو من خصائص</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q74" value="a"><span class="option-letter">أ-</span> استراتيجيات التعليم والتعلم</label>
+                    <label><input type="radio" name="q74" value="b"><span class="option-letter">ب-</span> أنشطة التعلم</label>
+                    <label><input type="radio" name="q74" value="c"><span class="option-letter">ج-</span> التغذية الراجعة والتقييم</label>
+                    <label><input type="radio" name="q74" value="d"><span class="option-letter">د-</span> مواد التعليم والتعلم</label>
+                </div>
+                <div class="feedback" id="feedback-q74"></div>
+            </div>
+
+            <!-- السؤال 75 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">75</span>الإعلان العالمي لحقوق الإنسان هو معاهدة دولية تعترف بالحقوق المدنية والسياسية والاقتصادية والاجتماعية والثقافية للأطفال.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q75" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q75" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q75"></div>
+            </div>
+
+            <!-- السؤال 76 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">76</span>هل تم وضع الضعف الإضافي للفتيات والفتيان ذوي الإعاقة في الاعتبار ؟ " جملة تحقق موقع المدرسة.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q76" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q76" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q76"></div>
+            </div>
+
+            <!-- السؤال 77 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">77</span>من خصائص البيئة المادية مشاركة الطلبة الأولاد والبنات في صناعة القرار.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q77" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q77" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q77"></div>
+            </div>
+
+            <!-- السؤال 78 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">78</span>التسلسل الصحيح للسياسات الوطنية في إطار الالتزامات الدولية وآلياتها:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q78" value="a"><span class="option-letter">أ.</span> الآليات الدولية - الآليات الوطنية - الآليات الإقليمية - الآليات المحلية</label>
+                    <label><input type="radio" name="q78" value="b"><span class="option-letter">ب.</span> الآليات الدولية - الآليات الإقليمية - الآليات الوطنية - الآليات المحلية</label>
+                    <label><input type="radio" name="q78" value="c"><span class="option-letter">ج.</span> الآليات الدولية - الآليات الوطنية - الآليات الإقليمية</label>
+                    <label><input type="radio" name="q78" value="d"><span class="option-letter">د.</span> الآليات الدولية - الآليات الإقليمية - الآليات الوطنية</label>
+                </div>
+                <div class="feedback" id="feedback-q78"></div>
+            </div>
+
+            <!-- السؤال 79 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">79</span>بعض القوانين تكون أحيانا غير رادعة في حدوث العنف القائم على النوع الاجتماعي</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q79" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q79" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q79"></div>
+            </div>
+
+            <!-- السؤال 80 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">80</span>ما تأثير الموقع لكل شخص وفقًا للصُّور والنُّصوص على رؤانا الشخصية لذواتنا كأفراد نوع اجتماعي؟، سؤال يمثل الأماكن.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q80" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q80" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q80"></div>
+            </div>
+
+            <!-- السؤال 81 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">81</span>عادة ما يتم تصوير الرّجال والنساء في الأدوار والمهن النمطِيَّة هو من مظاهر عدم مراعاة</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q81" value="a"><span class="option-letter">أ.</span> الفروق الفردية</label>
+                    <label><input type="radio" name="q81" value="b"><span class="option-letter">ب.</span> الجنس</label>
+                    <label><input type="radio" name="q81" value="c"><span class="option-letter">ج.</span> النوع الاجتماعي</label>
+                    <label><input type="radio" name="q81" value="d"><span class="option-letter">د.</span> العدل والمساواة</label>
+                </div>
+                <div class="feedback" id="feedback-q81"></div>
+            </div>
+
+            <!-- السؤال 82 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">82</span>عند وضع القواعد التي ينبغي اتباعها في غرفة الصف عددها المناسب:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q82" value="a"><span class="option-letter">أ-</span> 3 إلى 4</label>
+                    <label><input type="radio" name="q82" value="b"><span class="option-letter">ب-</span> 5 إلى 6</label>
+                    <label><input type="radio" name="q82" value="c"><span class="option-letter">ج-</span> 7 إلى 8</label>
+                    <label><input type="radio" name="q82" value="d"><span class="option-letter">د-</span> يمكن وضع أي عدد من القواعد</label>
+                </div>
+                <div class="feedback" id="feedback-q82"></div>
+            </div>
+
+            <!-- السؤال 83 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">83</span>التدريبات المفرطة في المدرسة قد تكون عنف معنوي.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q83" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q83" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q83"></div>
+            </div>
+
+            <!-- السؤال 84 -->
+            <div class="question-block" data-correct-answer="c">
+                <h2><span class="q-number">84</span>أي من العبارات الآتية هي الأصح:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q84" value="a"><span class="option-letter">أ-</span> المساواة أفضل من عدمها</label>
+                    <label><input type="radio" name="q84" value="b"><span class="option-letter">ب-</span> المساواة تنبثق من تكافؤ الفرص</label>
+                    <label><input type="radio" name="q84" value="c"><span class="option-letter">ج-</span> العدل يؤدي إلى المساواة وينصف ويستجيب للنوع الاجتماعي</label>
+                    <label><input type="radio" name="q84" value="d"><span class="option-letter">د-</span> تكافؤ الفرص يشمل المساواة ويستجيب للنوع الاجتماعي</label>
+                </div>
+                <div class="feedback" id="feedback-q84"></div>
+            </div>
+
+            <!-- السؤال 85 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">85</span>هي أعلى محكمة نظامية بالأردن.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q85" value="a"><span class="option-letter">أ-</span> محكمة التمييز</label>
+                    <label><input type="radio" name="q85" value="b"><span class="option-letter">ب-</span> محكمة أمن الدولة</label>
+                    <label><input type="radio" name="q85" value="c"><span class="option-letter">ج-</span> المحكمة التشريعية</label>
+                    <label><input type="radio" name="q85" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q85"></div>
+            </div>
+
+            <!-- السؤال 86 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">86</span>تنقسم البيئة المادية إلى قسمين هما:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q86" value="a"><span class="option-letter">أ-</span> (أولية ، ثانوية)</label>
+                    <label><input type="radio" name="q86" value="b"><span class="option-letter">ب-</span> (رئيسية ، فرعية)</label>
+                    <label><input type="radio" name="q86" value="c"><span class="option-letter">ج-</span> (خارجية ، داخلية)</label>
+                    <label><input type="radio" name="q86" value="d"><span class="option-letter">د-</span> (مادية ، معنوية)</label>
+                </div>
+                <div class="feedback" id="feedback-q86"></div>
+            </div>
+
+            <!-- السؤال 87 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">87</span>هذا النوع من العنف قد يكون جسديا أو نفسيا.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q87" value="a"><span class="option-letter">أ.</span> العنف القائم على أساس النوع الاجتماعي</label>
+                    <label><input type="radio" name="q87" value="b"><span class="option-letter">ب.</span> التنمر</label>
+                    <label><input type="radio" name="q87" value="c"><span class="option-letter">ج.</span> القوة</label>
+                    <label><input type="radio" name="q87" value="d"><span class="option-letter">د.</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q87"></div>
+            </div>
+
+            <!-- السؤال 88 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">88</span>الناجي قد يكون الضحية والمساء إليه في نفس الوقت.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q88" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q88" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q88"></div>
+            </div>
+
+            <!-- السؤال 89 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">89</span>من خصائص البيئة المعنوية البيئة الداخلية للصفوف.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q89" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q89" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q89"></div>
+            </div>
+
+            <!-- السؤال 90 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">90</span>تهدف إلى معالجة عدم المساواة بين أفراد النوع الاجتماعي في القطاع المحدد الذي تعمل فيه.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q90" value="a"><span class="option-letter">أ-</span> سياسة الاتفاق الدولية</label>
+                    <label><input type="radio" name="q90" value="b"><span class="option-letter">ب-</span> السياسة المستجيبة للنوع الاجتماعي</label>
+                    <label><input type="radio" name="q90" value="c"><span class="option-letter">ج-</span> السياسة المستجيبة لأساس النوع الاجتماعي</label>
+                    <label><input type="radio" name="q90" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q90"></div>
+            </div>
+
+            <!-- السؤال 91 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">91</span>الإساءة الاقتصادية هي فئة من الفئات الأربعة للعنف القائم على النوع الاجتماعي.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q91" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q91" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q91"></div>
+            </div>
+
+            <!-- السؤال 92 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">92</span>التمييز في النوع الاجتماعي ليس محليًا فقط بل عابر للثقافات.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q92" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q92" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q92"></div>
+            </div>
+
+            <!-- السؤال 93 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">93</span>هي المدرسة التي تأخذ بعين الاعتبار البيئات التعليمية التعلمية والاجتماعية والمادية والمعنوية والمجتمع المحيط بها، وكذلك الاحتياجات المختلفة لكلا الجنسين.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q93" value="a"><span class="option-letter">أ-</span> المدرسة المستجيبة للنوع الاجتماعي</label>
+                    <label><input type="radio" name="q93" value="b"><span class="option-letter">ب-</span> المدرسة المستجيبة لأساس النوع الاجتماعي</label>
+                    <label><input type="radio" name="q93" value="c"><span class="option-letter">ج-</span> المدرسة المستجيبة للبيئة التعليمية</label>
+                    <label><input type="radio" name="q93" value="d"><span class="option-letter">د-</span> لا شيء مما ذكر</label>
+                </div>
+                <div class="feedback" id="feedback-q93"></div>
+            </div>
+
+            <!-- السؤال 94 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">94</span>هل عدد الرجال والنساء يتم تصويرهم أو ذكرهم في النصوص والصور يكون متساويا؟، سؤال يمثل طبيعة ظهور شخصيات النوع الاجتماعي.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q94" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q94" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q94"></div>
+            </div>
+
+            <!-- السؤال 95 -->
+            <div class="question-block" data-correct-answer="d">
+                <h2><span class="q-number">95</span>من أجل تعزيز وصول الإناث إلى التعليم، لابد من تحليلها وإعادة النظر فيها تجاه التعليم والقيم المرتبطة بتعليم الذكور والإناث.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q95" value="a"><span class="option-letter">أ-</span> المساواة في التعليم</label>
+                    <label><input type="radio" name="q95" value="b"><span class="option-letter">ب-</span> المواقف التعليمية</label>
+                    <label><input type="radio" name="q95" value="c"><span class="option-letter">ج-</span> المواقف الاجتماعية</label>
+                    <label><input type="radio" name="q95" value="d"><span class="option-letter">د-</span> (ب+ج)</label>
+                </div>
+                <div class="feedback" id="feedback-q95"></div>
+            </div>
+
+            <!-- السؤال 96 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">96</span>الأخذ بعين الاعتبار الأنماط والطرائق التي يتعلم بها الطلبة (السمعي والبصري والحركي) هي من استراتيجيات التعليم والتعلم</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q96" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q96" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q96"></div>
+            </div>
+
+            <!-- السؤال 97 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">97</span>المؤشرات والدلائل التي تشير إلى حدوث عنف أو تنمر عددها 7.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q97" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q97" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q97"></div>
+            </div>
+
+            <!-- السؤال 98 -->
+            <div class="question-block" data-correct-answer="b">
+                <h2><span class="q-number">98</span>هل توجد مقاعد كافية في الغرف الصفية؟ " جملة تحقق:</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q98" value="a"><span class="option-letter">أ-</span> البيئة المدرسية</label>
+                    <label><input type="radio" name="q98" value="b"><span class="option-letter">ب-</span> البيئة المادية</label>
+                    <label><input type="radio" name="q98" value="c"><span class="option-letter">ج-</span> البيئة المعنوية</label>
+                    <label><input type="radio" name="q98" value="d"><span class="option-letter">د-</span> البيئة التعليمية</label>
+                </div>
+                <div class="feedback" id="feedback-q98"></div>
+            </div>
+
+            <!-- السؤال 99 -->
+            <div class="question-block" data-correct-answer="a">
+                <h2><span class="q-number">99</span>الشَّخص المتواجد في موقع حدوث مشكلة بين شخصين أو أكثر، إلا أنه ليس ليس طرفا فيها . وقد يكون مؤيدا لطرف أو مدافعا عن طرف أو حياديا هو مفهوم الشاهد.</h2>
+                <div class="options-container">
+                    <label><input type="radio" name="q99" value="a"><span class="option-letter">أ-</span> صح</label>
+                    <label><input type="radio" name="q99" value="b"><span class="option-letter">ب-</span> خطأ</label>
+                </div>
+                <div class="feedback" id="feedback-q99"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">إرسال الإجابات</button>
+        </form>
+
+        <div class="results" id="results">
+            <h2>نتائجك</h2>
+            <p>لقد أجبت على <span id="score">0</span> من أصل <span id="totalQuestions">0</span> أسئلة بشكل صحيح.</p>
+        </div>
+
+        <div class="image-questions-section">
+            <h2>أسئلة مرفقة برسومات (تتطلب إضافة صور عالية الدقة يدوياً)</h2>
+            <p>تم استثناء الأسئلة التالية من الجزء التفاعلي لعدم توفر صور بديلة عالية الدقة. يرجى إضافة الرسومات المناسبة يدويًا لكل سؤال.</p>
+
+            <div class="question-details">
+                <h3>السؤال 20: العبارة المناسبة لهذه الصورة هي:</h3>
+                <p class="image-description"><strong>وصف الصورة المطلوبة:</strong> صورة توضيحية لمفهوم المساواة والعدالة، غالبًا ما تظهر أشخاصًا مختلفين يقفون على صناديق بارتفاعات مختلفة ليصلوا إلى نفس المستوى (العدالة) أو على نفس عدد الصناديق بغض النظر عن طولهم (المساواة). في هذا السياق، الصورة تشير إلى العدل والمساواة.</p>
+                <ul>
+                    <li>أ. تكافؤ الفرص</li>
+                    <li>ب. عدم المساواة</li>
+                    <li>ج. العدل والمساواة (الإجابة الصحيحة)</li>
+                    <li>د. لا شيء مما ذكر</li>
+                </ul>
+            </div>
+
+            <div class="question-details">
+                <h3>السؤال 21: العبارة المناسبة لهذه الصورة هي:</h3>
+                <p class="image-description"><strong>وصف الصورة المطلوبة:</strong> صورة توضيحية لمفهوم المساواة حيث يقف أشخاص مختلفون على نفس عدد الصناديق بغض النظر عن طولهم، مما يؤدي إلى تفاوت في الرؤية أو الوصول (مقارنةً بالعدالة التي توفر لكل شخص ما يحتاجه). في هذا السياق، الصورة تشير إلى المساواة مع تفاوت في النتيجة.</p>
+                <ul>
+                    <li>أ. المساواة (الإجابة الصحيحة)</li>
+                    <li>ب. عدم العدل</li>
+                    <li>ج. العدالة</li>
+                    <li>د. لا شيء مما ذكر</li>
+                </ul>
+            </div>
+
+            <div class="question-details">
+                <h3>السؤال 22: الهرم في الصورة الآتية هو هرم:</h3>
+                <p class="image-description"><strong>وصف الصورة المطلوبة:</strong> هرم مقسم إلى مستويات تمثل الاحتياجات الإنسانية، بدءًا من الاحتياجات الفسيولوجية الأساسية في القاعدة وصولاً إلى تحقيق الذات في القمة. هذا هو "هرم ماسلو للاحتياجات".</p>
+                <ul>
+                    <li>أ. بلوم</li>
+                    <li>ب. ماسلو (الإجابة الصحيحة)</li>
+                    <li>ج. براونر</li>
+                    <li>د. لا شيء مما ذكر</li>
+                </ul>
+            </div>
+
+            <div class="question-details">
+                <h3>السؤال 23: الرمز A في الصورة يعبر عن:</h3>
+                <p class="image-description"><strong>وصف الصورة المطلوبة:</strong> مخطط يوضح البيئات المختلفة في المدرسة (مثلاً دوائر متداخلة أو أقسام). الرمز A يشير إلى جزء محدد من هذه البيئات، ووفقًا للسؤال، هو "البيئة الصفية".</p>
+                <ul>
+                    <li>أ. البيئة المحلية</li>
+                    <li>ب. البيئة الإدارية</li>
+                    <li>ج. البيئة المدرسية</li>
+                    <li>د. البيئة الصفية (الإجابة الصحيحة)</li>
+                </ul>
+            </div>
+
+            <div class="question-details">
+                <h3>السؤال 24: تعبر الصورة الآتية عن:</h3>
+                <p class="image-description"><strong>وصف الصورة المطلوبة:</strong> صورة توضيحية تمثل العنف المرتبط بالمدارس، قد تظهر رموزًا لأشخاص يتعرضون للتنمر أو الاعتداء في بيئة مدرسية أو علامات تحذيرية ضد العنف.</p>
+                <ul>
+                    <li>أ. الأماكن التي يذهب إليها الطالب لطلب العلم</li>
+                    <li>ب. الأماكن التي قد يحدث فيها العدل والمساواة</li>
+                    <li>ج. الأماكن التي قد يحدث فيها العنف المبني على النوع الاجتماعي المرتبط بالمدارس (الإجابة الصحيحة)</li>
+                    <li>د. جميع ما ذكر صحيح</li>
+                </ul>
+            </div>
+
+            <div class="question-details">
+                <h3>السؤال 25: الصورة الآتية تعبر عن:</h3>
+                <p class="image-description"><strong>وصف الصورة المطلوبة:</strong> صورة توضيحية ترمز إلى العنف القائم على النوع الاجتماعي، قد تتضمن رسومات توضيحية لأشكال مختلفة من العنف الموجه ضد أفراد بناءً على نوعهم الاجتماعي (مثل الإساءة الجسدية، النفسية، إلخ).</p>
+                <ul>
+                    <li>أ. العنف المعنوي</li>
+                    <li>ب. العنف الجسدي</li>
+                    <li>ج. العنف القائم على النوع الاجتماعي في المدارس (الإجابة الصحيحة)</li>
+                    <li>د. أ + ب</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <p>إعداد الدكتور محمد علي محمد القضاه - مديرية التربية والتعليم لمحافظة عجلون</p>
+            <p>انتهت الأسئلة - مع تمنياتي لكم بالتوفيق والنجاح</p>
+        </div>
+    </div>
+
+    <script>
+        // دمج الخطوط في CSS لمنع الحاجة لجلبها من جوجل فونتس أو غيرها في كل مرة.
+        // يمكن تبسيط هذا إذا كانت الخطوط مثبتة محلياً أو يتم استضافتها بشكل مباشر.
+        // للتوافقية، استخدمت روابط .woff مؤقتة.
+        // يمكن إزالة @font-face قواعد إذا تم تثبيت الخطوط محليا على نظام المستخدم.
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const quizForm = document.getElementById('quizForm');
+            if (quizForm) {
+                quizForm.addEventListener('submit', function(event) {
+                    event.preventDefault(); // منع إرسال النموذج بالطريقة التقليدية
+
+                    let score = 0;
+                    const questionBlocks = document.querySelectorAll('.question-block');
+                    const totalQuestions = questionBlocks.length;
+
+                    questionBlocks.forEach(questionBlock => {
+                        const questionName = questionBlock.querySelector('input[type="radio"]').name;
+                        const correctAnswer = questionBlock.dataset.correctAnswer;
+                        const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                        const feedbackDiv = document.getElementById(`feedback-${questionName}`);
+
+                        // إزالة أي أنماط سابقة
+                        questionBlock.querySelectorAll('label').forEach(label => {
+                            label.classList.remove('selected-correct', 'selected-incorrect', 'correct-highlight');
+                        });
+                        feedbackDiv.style.display = 'none';
+
+                        if (selectedOption) {
+                            if (selectedOption.value === correctAnswer) {
+                                score++;
+                                feedbackDiv.textContent = 'إجابة صحيحة!';
+                                feedbackDiv.className = 'feedback correct';
+                                selectedOption.parentElement.classList.add('selected-correct');
+                            } else {
+                                const correctOptionElement = questionBlock.querySelector(`input[value="${correctAnswer}"]`);
+                                let correctOptionText = "الإجابة الصحيحة غير متاحة.";
+                                if (correctOptionElement && correctOptionElement.parentElement) {
+                                    correctOptionText = correctOptionElement.parentElement.textContent.replace(/[أ-ي]\.\s*/, '').trim();
+                                }
+                                feedbackDiv.textContent = `إجابة خاطئة. الإجابة الصحيحة هي: ${correctOptionText}`;
+                                feedbackDiv.className = 'feedback incorrect';
+                                selectedOption.parentElement.classList.add('selected-incorrect');
+                                // Highlight the actual correct answer
+                                if (correctOptionElement && correctOptionElement.parentElement) {
+                                    correctOptionElement.parentElement.classList.add('correct-highlight');
+                                }
+                            }
+                        } else {
+                            const correctOptionElement = questionBlock.querySelector(`input[value="${correctAnswer}"]`);
+                            let correctOptionText = "الإجابة الصحيحة غير متاحة.";
+                            if (correctOptionElement && correctOptionElement.parentElement) {
+                                correctOptionText = correctOptionElement.parentElement.textContent.replace(/[أ-ي]\.\s*/, '').trim();
+                            }
+                            feedbackDiv.textContent = `لم تجب على هذا السؤال. الإجابة الصحيحة هي: ${correctOptionText}`;
+                            feedbackDiv.className = 'feedback incorrect';
+                             // Highlight the actual correct answer even if not answered
+                            if (correctOptionElement && correctOptionElement.parentElement) {
+                                correctOptionElement.parentElement.classList.add('correct-highlight');
+                            }
+                        }
+                        feedbackDiv.style.display = 'block';
+                    });
+
+                    // عرض النتائج النهائية
+                    document.getElementById('score').textContent = score;
+                    document.getElementById('totalQuestions').textContent = totalQuestions;
+                    document.getElementById('results').style.display = 'block';
+
+                    // التمرير إلى قسم النتائج
+                    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
